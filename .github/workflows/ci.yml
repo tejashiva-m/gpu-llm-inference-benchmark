@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Install only the light deps: the tests use a fake generator and
+      # must NOT download a model or need a GPU. torch/transformers
+      # are in requirements.txt for real runs, but installing the full
+      # CUDA torch wheel here would be slow and is not needed to test
+      # the API + benchmark reporting logic.
+      - name: Install test dependencies
+        run: |
+          pip install fastapi==0.115.6 uvicorn==0.34.0 httpx==0.28.1 pytest==8.3.4
+      - name: Run tests (no GPU, no model download)
+        run: pytest tests/ -v
+      - name: Validate notebook JSON
+        run: python -c "import json; json.load(open('notebooks/colab_gpu_benchmark.ipynb')); print('notebook JSON OK')"
+      - name: Build Docker image
+        run: docker build -t gpu-llm-inference-benchmark .
