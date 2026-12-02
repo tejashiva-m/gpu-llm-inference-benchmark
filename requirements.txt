@@ -1,0 +1,12 @@
+# API + tests (light — this is all CI installs for the fast path)
+fastapi==0.115.6
+uvicorn==0.34.0
+httpx==0.28.1
+pytest==8.3.4
+# Model runtime — needed for real inference, NOT for the tests.
+# torch is a large download (~2 GB with CUDA wheels); install it
+# when you actually want to run a model, not just to run the tests.
+transformers==4.48.0
+torch==2.5.1
+# Optional: 4-bit quantization (see app/gpu.py QUANTIZATION_NOTES).
+# bitsandbytes==0.45.0

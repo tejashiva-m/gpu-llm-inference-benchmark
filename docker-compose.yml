@@ -1,0 +1,19 @@
+services:
+  gpu-llm:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Change the model without rebuilding:
+      # MODEL_NAME: Qwen/Qwen2.5-0.5B-Instruct
+      MODEL_NAME: Qwen/Qwen2.5-1.5B-Instruct
+    # GPU access is OPTIONAL. Uncomment the block below only on a host
+    # with an NVIDIA GPU + the NVIDIA Container Toolkit installed.
+    # Without it, the container runs on CPU (slow, but it runs).
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]

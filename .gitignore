@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+# Benchmark results are yours — only the labelled sample is committed.
+results/benchmark.json
+results/*.json
+!results/sample_benchmark.json
+# Downloaded model weights (transformers cache) — never commit these.
+models/
+~/.cache/huggingface/
